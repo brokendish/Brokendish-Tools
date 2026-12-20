@@ -9,6 +9,7 @@
 | ツール | 概要 |
 | --- | --- |
 | [電気代シミュレーター](electricity.html) | 消費電力・使用時間・使用日数・稼働率・電気料金単価から電気代を試算する。 |
+| [アルコールストーブ計算機](alcohol-fuel.html) | 必要燃料量や熱効率、加熱出力を計算する。 |
 | [太陽と月の計算機](sun-moon.html) | 観測地点と日付から日の出・日の入り、月の出・月の入り、月齢などを計算する。 |
 
 ## 使い方
@@ -67,6 +68,7 @@ Brokendish-Tools/
 ├── README.md
 ├── index.html
 ├── electricity.html
+├── alcohol-fuel.html
 └── sun-moon.html
 ```
 
