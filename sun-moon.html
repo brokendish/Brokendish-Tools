@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Sun &amp; Moon | Brokendish Tools</title>
+<style>
+:root{color-scheme:dark;--bg:#10171b;--panel:#182228;--line:#33434a;--ink:#efede5;--muted:#aab8bf;--gold:#ebbd78;--moon:#c4d5e3;--radius:17px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#263940 0,transparent 55%),var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;min-height:100vh}main{max-width:1050px;margin:auto;padding:35px 28px 28px}header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px}.brand{font-size:11px;font-weight:700;letter-spacing:.19em;color:var(--muted)}h1{font-size:clamp(32px,5.5vw,54px);font-weight:400;letter-spacing:-.055em;line-height:1.05;margin:9px 0 0}.version{color:var(--muted);font-size:11px;letter-spacing:.1em;white-space:nowrap}.controls,.panel{background:linear-gradient(145deg,#202d33,#172027 85%);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 32px #0002}.controls{padding:18px 22px;margin-bottom:20px}.location{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.where{font-variant-numeric:tabular-nums;font-size:16px}.where small{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em}.actions,.date-group{display:flex;gap:7px;align-items:center;flex-wrap:wrap}button,input,select{font:inherit;color:var(--ink);background:#111a1f;border:1px solid #45575f;border-radius:8px;min-height:42px;padding:7px 12px}button{cursor:pointer}button:hover{background:#34464e}button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.gps{background:#d8b17b;color:#182127;border-color:#d8b17b;font-weight:650}.gps:hover{background:#efc990}button svg{vertical-align:-3px;margin-right:5px}.datebar{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);margin-top:15px;padding-top:15px;flex-wrap:wrap}.date-group input{width:158px;min-width:0}.date-group button{min-width:42px;padding:7px 10px}.tz{color:var(--muted);font-size:12px}.tz input{width:92px;margin-left:6px}.manual{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.manual form{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}.manual label{display:grid;gap:4px;color:var(--muted);font-size:12px;flex:1;min-width:120px}.manual input{width:100%;color:var(--ink);font-size:15px}.status{color:var(--muted);font-size:12px;margin:10px 0 0;min-height:1.6em}.error{color:#ffb1a1}.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:20px}.panel{overflow:hidden;padding:23px}.panel.sun{--accent:var(--gold)}.panel.moon{--accent:var(--moon)}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.panel h2{font-size:15px;letter-spacing:.13em;margin:0;color:var(--accent);font-weight:700}.panel h2 span{font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0;margin-left:7px}.tag{font-size:11px;letter-spacing:.07em;color:var(--muted)}.graph{display:block;width:100%;height:auto;margin:13px 0 4px;overflow:visible}.rise-set{display:grid;grid-template-columns:1fr 1fr;gap:15px}.rise-set>div:last-child{border-left:1px solid var(--line);padding-left:18px}.label{font-size:12px;color:var(--muted)}.time{font-weight:350;font-size:clamp(33px,5.5vw,52px);line-height:1.12;letter-spacing:-.045em;color:var(--accent);font-variant-numeric:tabular-nums;margin:5px 0}.bearing{font-size:12px;color:var(--muted)}.metrics{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:11px 16px}.metric{min-width:0}.value{font-size:19px;font-weight:450;font-variant-numeric:tabular-nums}.meter{height:5px;background:#394950;border-radius:4px;overflow:hidden;margin:10px 0 0}.meter i{display:block;height:100%;width:0;background:var(--gold);border-radius:4px}.moon-main{display:flex;align-items:center;justify-content:center;gap:25px;min-height:205px;padding:13px 0}.moon-disc{width:clamp(112px,23vw,170px);height:auto;flex:none;filter:drop-shadow(0 0 20px #cfe4ff20)}.phase-name{font-size:19px;color:var(--moon);font-weight:500}.moon-age{font-size:35px;font-weight:350;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.moon-age small{font-size:13px;color:var(--muted);margin-left:4px}.moon-note{font-size:11px;color:var(--muted)}.positions{margin-top:20px;padding:18px 23px}.positions h2{font-size:14px;font-weight:650;margin:0 0 12px;letter-spacing:.06em}.positions h2 span{font-size:12px;font-weight:400;color:var(--muted);margin-left:8px}.posgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.posgrid>div{border:1px solid var(--line);border-radius:10px;padding:12px 15px;display:flex;gap:12px;justify-content:space-between;align-items:center}.bodyname{color:var(--gold);font-weight:650}.posgrid>div:nth-child(2) .bodyname{color:var(--moon)}.posval{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}.posval small{display:block;color:var(--muted);font-size:11px}.foot{font-size:12px;color:var(--muted);margin:20px 0 0}details{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}summary{cursor:pointer}a{color:var(--moon)}.footerline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:10px;letter-spacing:.09em;color:var(--muted);margin-top:22px}[hidden]{display:none!important}
+@media(max-width:760px){main{padding:24px 16px}.grid{grid-template-columns:1fr;gap:14px}.controls{padding:15px}.panel{padding:19px}.moon-main{min-height:180px}.positions{margin-top:14px;padding:15px}.time{font-size:44px}.posgrid{gap:8px}.posgrid>div{padding:10px;gap:6px}.posval{font-size:12px}}@media(max-width:365px){main{padding:20px 10px}.panel{padding:15px}.time{font-size:37px}.moon-main{gap:12px}.posgrid{grid-template-columns:1fr}.date-group{gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="brand">BROKENDISH / TOOLS</div><h1>Sun &amp; Moon</h1></div><span class="version">v1.0</span></header>
+<section class="controls" aria-label="計算条件">
+<div class="location"><div class="where"><small id="locationType">観測地点</small><span id="coord">—</span></div><div class="actions"><button type="button" id="edit" aria-expanded="false" aria-controls="manual">座標指定</button><button type="button" id="gps" class="gps"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>現在地を取得</button></div></div>
+<div class="manual" id="manual" hidden><form id="coordForm"><label>緯度（北＋）<input id="lat" type="number" min="-90" max="90" step="any" required></label><label>経度（東＋）<input id="lon" type="number" min="-180" max="180" step="any" required></label><button type="submit">適用</button></form></div>
+<div class="datebar"><div class="date-group"><button id="prev" aria-label="前日">‹</button><input id="date" aria-label="計算日" type="date" min="2000-01-01" max="2050-12-31" required><button id="next" aria-label="翌日">›</button><button id="today">今日</button></div><label class="tz">時差 UTC <input id="offset" aria-label="UTCからの時差（時間）" type="number" min="-12" max="14" step="0.25" value="9"></label></div>
+<p class="status" id="status" aria-live="polite"></p>
+</section>
+<div class="grid">
+<section class="panel sun" aria-label="太陽">
+<div class="panel-head"><h2>SUN <span>太陽</span></h2><span class="tag" id="sunState">—</span></div>
+<svg class="graph" id="sunGraph" viewBox="0 0 440 205" role="img" aria-label="1日の太陽高度の推移"></svg>
+<div class="rise-set"><div><div class="label">日の出 / Sunrise</div><div class="time" id="sunRise">—</div><div class="bearing" id="sunRiseAz">—</div></div><div><div class="label">日の入り / Sunset</div><div class="time" id="sunSet">—</div><div class="bearing" id="sunSetAz">—</div></div></div>
+<div class="metrics"><div class="metric"><div class="label">昼の長さ</div><div class="value" id="daylight">—</div><div class="meter"><i id="daybar"></i></div><div class="bearing" id="countdown" style="margin-top:5px"></div></div><div class="metric"><div class="label">南中（上方通過）</div><div class="value" id="noon">—</div><div class="bearing" id="noonAlt"></div></div><div class="metric"><div class="label">朝の薄明開始</div><div class="value" id="dawn">—</div></div><div class="metric"><div class="label">夕の薄明終了</div><div class="value" id="dusk">—</div></div></div>
+</section>
+<section class="panel moon" aria-label="月">
+<div class="panel-head"><h2>MOON <span>月</span></h2><span class="tag">正午の月相</span></div>
+<div class="moon-main">
+<svg class="moon-disc" viewBox="0 0 180 180" role="img" id="moonImage" aria-label="月の満ち欠け">
+<defs><radialGradient id="moonLit" cx=".35" cy=".28" r=".85"><stop stop-color="#eef1ee"/><stop offset=".75" stop-color="#b9c6d0"/><stop offset="1" stop-color="#8195a4"/></radialGradient><radialGradient id="moonDark"><stop stop-color="#34434e"/><stop offset="1" stop-color="#202c36"/></radialGradient><clipPath id="litClip"><path id="clipPhase"/></clipPath></defs>
+<circle cx="90" cy="90" r="78" fill="url(#moonDark)" stroke="#52636f" stroke-width="1"/><path id="phasePath" fill="url(#moonLit)"/><g clip-path="url(#litClip)" fill="#6f8592" opacity=".25"><ellipse cx="62" cy="57" rx="24" ry="16" transform="rotate(-24 62 57)"/><ellipse cx="111" cy="68" rx="23" ry="30" transform="rotate(30 111 68)"/><ellipse cx="78" cy="113" rx="18" ry="25"/><circle cx="122" cy="126" r="15"/><circle cx="47" cy="100" r="8"/><circle cx="95" cy="36" r="10"/><circle cx="92" cy="146" r="7"/></g>
+</svg><div><div class="phase-name" id="phaseName">—</div><div class="label">月齢</div><div class="moon-age"><span id="age">—</span><small>日</small></div><div class="bearing" id="illum">—</div><div class="moon-note">模式図（北基準）</div></div></div>
+<div class="rise-set"><div><div class="label">月の出 / Moonrise</div><div class="time" id="moonRise">—</div><div class="bearing" id="moonRiseAz">—</div></div><div><div class="label">月の入り / Moonset</div><div class="time" id="moonSet">—</div><div class="bearing" id="moonSetAz">—</div></div></div>
+<div class="metrics"><div class="metric"><div class="label">地平線より上の時間</div><div class="value" id="moonAbove">—</div></div><div class="metric"><div class="label">月までの距離（正午）</div><div class="value" id="moonDist">—</div></div><div class="metric"><div class="label">次の満月（概算）</div><div class="value" id="nextFull">—</div></div><div class="metric"><div class="label">次の新月（概算）</div><div class="value" id="nextNew">—</div></div></div>
+</section>
+</div>
+<section class="panel positions"><h2>現在の天体位置 <span id="clock">—</span></h2><div class="posgrid"><div><span class="bodyname">太陽</span><span class="posval" id="sunPos">—</span></div><div><span class="bodyname">月</span><span class="posval" id="moonPos">—</span></div></div></section>
+<div class="foot">表示は海面高度・理想的な地平線を仮定した概算です。山や建物、気象条件によって実際の見え方は変わります。時刻は指定した固定UTC時差で表示します（夏時間は自動判定しません）。
+<details><summary>計算方法と精度について</summary><p>太陽・月の軌道要素と月の主要摂動を用いる低精度天文計算。月は地心視差を補正。太陽の出入りは中心高度 −0.833°、月は中心高度 −0.567°、市民薄明は太陽中心高度 −6°を採用。方位は北0°、東90°。高度は大気差未補正の幾何学的高度です。月齢は直前の地心黄経合（新月）からの経過日数、月相・輝面率は正午の概算。月相図は実際の空での傾きや月面の模様を再現しません。極域や地平線に接する状況では誤差が増えます。対応日付は2000〜2050年（全期間の精度保証なし）。座標とUTC時差のみ端末内に保存します。</p><p>参考：Paul Schlyter「Computing planetary positions」、国立天文台 暦計算室。位置取得はブラウザの位置情報機能を使用するため、HTTPSや許可が必要な場合があります。天体計算そのものは通信不要です。</p></details></div>
+<div class="footerline"><span>BROKENDISH TOOLS</span><span>LOCAL COMPUTATION · NO EXTERNAL API</span></div>
+</main>
+<script>
+// Astronomy engine: low-precision orbital elements and lunar perturbations
+// based on Paul Schlyter, Computing planetary positions.
+// Independent implementation; degrees, UTC milliseconds, Earth radii.
+const Astro=(()=>{
+const D=Math.PI/180, DAY=86400000, RE=6378.137;
+const sin=x=>Math.sin(x*D),cos=x=>Math.cos(x*D),atan=(y,x)=>Math.atan2(y,x)/D,asin=x=>Math.asin(Math.max(-1,Math.min(1,x)))/D;
+const norm=x=>((x%360)+360)%360, signed=x=>norm(x+180)-180;
+const days=t=>t/DAY+2440587.5-2451543.5;
+function kepler(M,e){M=norm(M);let E=M;for(let i=0;i<8;i++) E-=(E-e/D*sin(E)-M)/(1-e*cos(E));return E;}
+function orbit(M,e,a){const E=kepler(M,e),x=a*(cos(E)-e),y=a*Math.sqrt(1-e*e)*sin(E);return {v:atan(y,x),r:Math.hypot(x,y)};}
+function ecliptic(t){
+ const d=days(t),w=282.9404+4.70935e-5*d,Ms=norm(356.0470+.9856002585*d),s=orbit(Ms,.016709-1.151e-9*d,1),sl=norm(s.v+w),Ls=norm(Ms+w);
+ const N=norm(125.1228-.0529538083*d),i=5.1454,wm=norm(318.0634+.1643573223*d),Mm=norm(115.3654+13.0649929509*d),m=orbit(Mm,.0549,60.2666);
+ const u=m.v+wm,x=m.r*(cos(N)*cos(u)-sin(N)*sin(u)*cos(i)),y=m.r*(sin(N)*cos(u)+cos(N)*sin(u)*cos(i)),z=m.r*sin(u)*sin(i);
+ let ml=atan(y,x),mb=atan(z,Math.hypot(x,y)),mr=m.r;
+ const Lm=norm(Mm+wm+N),dd=signed(Lm-Ls),F=signed(Lm-N);
+ ml+=-1.274*sin(Mm-2*dd)+.658*sin(2*dd)-.186*sin(Ms)-.059*sin(2*Mm-2*dd)-.057*sin(Mm-2*dd+Ms)+.053*sin(Mm+2*dd)+.046*sin(2*dd-Ms)+.041*sin(Mm-Ms)-.035*sin(dd)-.031*sin(Mm+Ms)-.015*sin(2*F-2*dd)+.011*sin(Mm-4*dd);
+ mb+=-.173*sin(F-2*dd)-.055*sin(Mm-F-2*dd)-.046*sin(Mm+F-2*dd)+.033*sin(F+2*dd)+.017*sin(2*Mm+F);
+ mr+=-.58*cos(Mm-2*dd)-.46*cos(2*dd);
+ return {sun:{lon:sl,lat:0,r:s.r},moon:{lon:norm(ml),lat:mb,r:mr},obl:23.4393-3.563e-7*d};
+}
+function position(t,lat,lon,body='sun'){
+ const ec=ecliptic(t),p=ec[body],o=ec.obl;
+ const X=cos(p.lon)*cos(p.lat),Y=sin(p.lon)*cos(p.lat)*cos(o)-sin(p.lat)*sin(o),Z=sin(p.lon)*cos(p.lat)*sin(o)+sin(p.lat)*cos(o);
+ const ra=atan(Y,X),dec=asin(Z),jd=t/DAY+2440587.5,T=(jd-2451545)/36525;
+ const H=signed(280.46061837+360.98564736629*(jd-2451545)+.000387933*T*T-T*T*T/38710000+lon-ra);
+ const east=-cos(dec)*sin(H),north=sin(dec)*cos(lat)-cos(dec)*cos(H)*sin(lat),up=sin(dec)*sin(lat)+cos(dec)*cos(H)*cos(lat);
+ // WGS84 sea-level observer, geocentric parallax for Moon; Sun negligible.
+ let e=east,n=north,v=up;
+ if(body==='moon'){const f=1/298.257223563,phi=lat*D,k=1/Math.sqrt(1-(2*f-f*f)*Math.sin(phi)**2);n-=k*(-(2*f-f*f)*sin(lat)*cos(lat))/p.r;v-=k*(1-(2*f-f*f)*sin(lat)**2)/p.r;}
+ return {alt:atan(v,Math.hypot(e,n)),az:norm(atan(e,n)),H,r:p.r};
+}
+function root(f,a,b){let fa=f(a);if(fa===0)return a;if(f(b)===0)return b;for(let i=0;i<45&&b-a>100;i++){const m=(a+b)/2,fm=f(m);if((fm>=0)===(fa>=0)){a=m;fa=fm;}else b=m;}return (a+b)/2;}
+function extremum(f,a,b,max=true){for(let i=0;i<35&&b-a>100;i++){const l=(2*a+b)/3,r=(a+2*b)/3;if((f(l)<f(r))===max)a=l;else b=r;}return (a+b)/2;}
+function events(f,start,end){
+ // One-minute mesh plus refinement of local extrema for near-grazing crossings.
+ const pts=[];for(let t=start;t<end;t+=60000)pts.push([t,f(t)]);pts.push([end,f(end)]);
+ const extra=[];for(let i=1;i<pts.length-1;i++){const [t,y]=pts[i],a=pts[i-1],b=pts[i+1];if((y>a[1]&&y>b[1])||(y<a[1]&&y<b[1])){const e=extremum(f,a[0],b[0],y>a[1]);extra.push([e,f(e)]);}}
+ const all=pts.concat(extra).sort((a,b)=>a[0]-b[0]);let rises=[],sets=[],cross=[],above=0,last=start,on=f(start)>=0;
+ for(let i=1;i<all.length;i++){const [a,fa]=all[i-1],[b,fb]=all[i];if((fa>=0)===(fb>=0))continue;const t=root(f,a,b);if(t>=end||t<start||cross.some(x=>Math.abs(x-t)<150))continue;if(on)above+=t-last;last=t;on=fb>=0;cross.push(t);(on?rises:sets).push(t);}
+ if(on)above+=end-last;return {rises,sets,above:above/DAY*24,state:cross.length?'crossing':on?'above':'below'};
+}
+function phaseAngle(t){const p=ecliptic(t);return norm(p.moon.lon-p.sun.lon);}
+function phaseCross(t,target,direction){
+ const f=x=>signed(phaseAngle(x)-target);
+ let a=t,fa=f(a);
+ for(let i=0;i<34*4;i++){let b=a+direction*DAY/4,fb=f(b);if(direction>0?fa<=0&&fb>0:fb<=0&&fa>0)return root(f,Math.min(a,b),Math.max(a,b));a=b;fa=fb;}return null;
+}
+function phase(t){
+ const e=ecliptic(t),angle=norm(e.moon.lon-e.sun.lon),elong=Math.acos(Math.max(-1,Math.min(1,cos(e.moon.lat)*cos(angle)))),sr=e.sun.r*149597870.7,mr=e.moon.r*RE,pa=Math.atan2(sr*Math.sin(elong),mr-sr*Math.cos(elong));
+ const newMoon=phaseCross(t,0,-1);
+ return {angle,lit:(1+Math.cos(pa))/2,age:newMoon===null?null:(t-newMoon)/DAY,distance:mr,nextFull:phaseCross(t,180,1),nextNew:phaseCross(t,0,1)};
+}
+function day(date,lat,lon,offset){
+ const start=Date.parse(date+'T00:00:00Z')-offset*3600000,end=start+DAY,p=(t,b)=>position(t,lat,lon,b);
+ const solar=events(t=>p(t,'sun').alt+.833,start,end),lunar=events(t=>p(t,'moon').alt+.567,start,end),twilight=events(t=>p(t,'sun').alt+6,start,end);
+ const transit=events(t=>sin(p(t,'sun').H),start,end).rises.filter(t=>cos(p(t,'sun').H)>0)[0]??null;
+ const samples=Array.from({length:145},(_,i)=>({hour:i/6,alt:p(start+i*DAY/144,'sun').alt}));
+ return {start,end,solar,lunar,twilight,transit,samples,phase:phase(start+DAY/2)};
+}
+return {day,position,phase,events,DAY};
+})();
+</script>
+<script>
+// View/controller: no network requests. The calculation engine above is independent.
+const $=id=>document.getElementById(id), DAY=Astro.DAY, KEY='brokendish.sun-moon.v1';
+const DEFAULT={lat:35.6581,lon:139.7414,offset:9,source:'東京（初期地点）'};
+let cfg={...DEFAULT}, result=null, timer=null, gpsSequence=0;
+const valid=(x,min,max)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&valid(s.lat,-90,90)&&valid(s.lon,-180,180)&&valid(s.offset,-12,14))cfg={lat:s.lat,lon:s.lon,offset:s.offset,source:'前回の保存地点'};}catch{}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({lat:cfg.lat,lon:cfg.lon,offset:cfg.offset}));}catch{}}
+function dateAt(t){return new Date(t+cfg.offset*3600000).toISOString().slice(0,10);}
+function timeAt(t){if(t==null)return '—';const d=new Date(Math.round((t+cfg.offset*3600000)/60000)*60000);return d.toISOString().slice(11,16);}
+function duration(h){const m=Math.max(0,Math.min(1440,Math.round(h*60)));return Math.floor(m/60)+'時間 '+String(m%60).padStart(2,'0')+'分';}
+function tz(){const m=Math.round(Math.abs(cfg.offset)*60);return 'UTC'+(cfg.offset>=0?'+':'−')+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+function az(a){const labels=['北','北東','東','南東','南','南西','西','北西'];return a.toFixed(1)+'° '+labels[Math.round(a/45)%8];}
+function status(msg,err=false){$('status').textContent=msg;$('status').classList.toggle('error',err);}
+function set(id,s){$(id).textContent=s;}
+function renderLocation(){set('locationType',cfg.source);set('coord',Math.abs(cfg.lat).toFixed(4)+'° '+(cfg.lat>=0?'N':'S')+'  /  '+Math.abs(cfg.lon).toFixed(4)+'° '+(cfg.lon>=0?'E':'W'));$('lat').value=cfg.lat;$('lon').value=cfg.lon;$('offset').value=cfg.offset;}
+function eventTime(id,bearing,arr,body,state){
+ const format=t=>{let v=timeAt(t);if(dateAt(Math.round(t/60000)*60000)!==$('date').value&&v==='00:00')v='24:00';return v;};
+ set(id,arr.length?format(arr[0]):'—');
+ const txt=arr.length?az(Astro.position(arr[0],cfg.lat,cfg.lon,body).az)+(arr.length>1?' / 他 '+arr.slice(1).map(format).join(', '):''):state==='above'?'終日地平線より上':state==='below'?'終日地平線より下':'当日なし';
+ set(bearing,txt);
+}
+function plot(){
+ if(!result)return;const {samples,solar,start}=result;
+ const x=h=>34+h/24*390,y=a=>15+(90-a)/180*160;
+ const path=samples.map((p,i)=>(i?'L':'M')+x(p.hour).toFixed(2)+' '+y(p.alt).toFixed(2)).join(' ');
+ let grid='';for(const a of [90,45,0,-45,-90])grid+='<line x1="34" x2="424" y1="'+y(a)+'" y2="'+y(a)+'" stroke="'+(a===0?'#82939b':'#3b4a52')+'" stroke-dasharray="'+(a===0?'0':'3 5')+'"/><text x="25" y="'+(y(a)+4)+'" text-anchor="end" fill="#aab8bf" font-size="10">'+a+'°</text>';
+ for(const h of [0,6,12,18,24])grid+='<text x="'+x(h)+'" y="194" text-anchor="middle" fill="#aab8bf" font-size="10">'+String(h).padStart(2,'0')+':00</text>';
+ let markers='';for(const t of [...solar.rises,...solar.sets])markers+='<circle cx="'+x((t-start)/3600000)+'" cy="'+y(-.833)+'" r="4" fill="#ebbd78" stroke="#172027" stroke-width="1.5"/>';
+ const now=Date.now();if(now>=result.start&&now<result.end){const xx=x((now-start)/3600000),yy=y(Astro.position(now,cfg.lat,cfg.lon).alt);markers+='<line x1="'+xx+'" x2="'+xx+'" y1="15" y2="175" stroke="#aab8bf" stroke-dasharray="2 4"/><circle cx="'+xx+'" cy="'+yy+'" r="7" fill="#ffda97" stroke="#23313a" stroke-width="2"/>';}
+ let daylight='',active=Astro.position(start,cfg.lat,cfg.lon).alt>=-.833,prev=start;
+ for(const t of [...solar.rises,...solar.sets,result.end].sort((a,b)=>a-b)){if(active)daylight+='<rect x="'+x((prev-start)/3600000)+'" y="15" width="'+Math.max(0,x((t-start)/3600000)-x((prev-start)/3600000))+'" height="160" fill="url(#daylightGradient)"/>';active=!active;prev=t;}
+ $('sunGraph').innerHTML='<defs><linearGradient id="daylightGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b58a49" stop-opacity=".26"/><stop offset=".55" stop-color="#b58a49" stop-opacity=".06"/><stop offset="1" stop-color="#b58a49" stop-opacity="0"/></linearGradient></defs>'+daylight+grid+'<path d="'+path+'" stroke="#ebbd78" stroke-width="2.1" stroke-linejoin="round" fill="none"/>'+markers;
+}
+function renderPhase(p){
+ const wax=p.angle<180,k=1-2*p.lit,r=78,ry=r,rx=Math.abs(k)*r;
+ // Bright limb on right (waxing) or left (waning), terminator ellipse with signed semi-axis.
+ const outer=wax?1:0,term=(wax?(k<0):(k>=0))?1:0;
+ const d=p.lit<.00005?'':p.lit>.99995?'M90 12 A78 78 0 1 1 90 168 A78 78 0 1 1 90 12 Z':'M90 12 A78 78 0 0 '+outer+' 90 168 '+(rx<.01?'L90 12':'A'+rx.toFixed(3)+' '+ry+' 0 0 '+term+' 90 12')+' Z';
+ $('phasePath').setAttribute('d',d);$('clipPhase').setAttribute('d',d);
+ const a=p.angle,name=a<3||a>357?'新月':Math.abs(a-90)<3?'上弦の月':Math.abs(a-180)<3?'満月':Math.abs(a-270)<3?'下弦の月':a<180?'満ちていく月':a<270?'欠けていく月':'欠けていく細い月';
+ set('phaseName',name);set('age',p.age==null?'—':p.age.toFixed(1));set('illum','輝面率 '+Math.round(p.lit*100)+'%');set('moonDist',Math.round(p.distance).toLocaleString('ja-JP')+' km');
+ const fmt=t=>t==null?'—':dateAt(t).slice(5).replace('-','/')+' '+timeAt(t);
+ set('nextFull',fmt(p.nextFull));set('nextNew',fmt(p.nextNew));
+ $('moonImage').setAttribute('aria-label',name+'、輝面率 '+Math.round(p.lit*100)+'%');
+}
+function render(){
+ const date=$('date').value;
+ if(!/^\d{4}-\d\d-\d\d$/.test(date)||date<'2000-01-01'||date>'2050-12-31'||!$('date').validity.valid){status('2000年〜2050年の有効な日付を指定してください。',true);return;}
+ result=Astro.day(date,cfg.lat,cfg.lon,cfg.offset);
+ const {solar,lunar,twilight,transit,phase}=result;
+ eventTime('sunRise','sunRiseAz',solar.rises,'sun',solar.state);eventTime('sunSet','sunSetAz',solar.sets,'sun',solar.state);
+ eventTime('moonRise','moonRiseAz',lunar.rises,'moon',lunar.state);eventTime('moonSet','moonSetAz',lunar.sets,'moon',lunar.state);
+ set('daylight',duration(solar.above));$('daybar').style.width=(solar.above/24*100)+'%';set('moonAbove',duration(lunar.above));set('noon',timeAt(transit));set('noonAlt',transit==null?'当日なし':'高度 '+Astro.position(transit,cfg.lat,cfg.lon).alt.toFixed(1)+'°');
+ set('dawn',timeAt(twilight.rises[0]));set('dusk',timeAt(twilight.sets[0]));set('sunState',solar.state==='above'?'白夜（終日出）':solar.state==='below'?'終日出なし':'高度 / 24H');
+ $('prev').disabled=date==='2000-01-01';$('next').disabled=date==='2050-12-31';renderPhase(phase);plot();live();
+}
+function live(){const now=Date.now();set('clock',dateAt(now)+' '+timeAt(Math.floor(now/60000)*60000)+' '+tz());const same=result&&now>=result.start&&now<result.end;const upcoming=same?[...result.solar.rises.map(t=>[t,'日の出']),...result.solar.sets.map(t=>[t,'日没'])].filter(e=>e[0]>now).sort((a,b)=>a[0]-b[0])[0]:null;set('countdown',upcoming?upcoming[1]+'まで '+duration((upcoming[0]-now)/3600000):'');for(const b of ['sun','moon']){const p=Astro.position(now,cfg.lat,cfg.lon,b);$(b+'Pos').textContent='高度 '+p.alt.toFixed(1)+'° / 方位 '+az(p.az);}if(result)plot();}
+function shift(n){const d=$('date').value;if(!d)return;const v=new Date(Date.parse(d+'T00:00:00Z')+n*DAY).toISOString().slice(0,10);if(v>='2000-01-01'&&v<='2050-12-31'){$('date').value=v;render();}}
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);$('today').onclick=()=>{$('date').value=dateAt(Date.now());render();};$('date').onchange=()=>{status('');render();};
+$('offset').onchange=()=>{const v=$('offset').valueAsNumber;if(!valid(v,-12,14)||!$('offset').validity.valid){$('offset').value=cfg.offset;status('UTC時差は −12〜+14、15分刻みで指定してください。',true);return;}const wasToday=$('date').value===dateAt(Date.now());cfg.offset=v;if(wasToday)$('date').value=dateAt(Date.now());save();status('表示時刻：'+tz());render();};
+$('edit').onclick=()=>{const h=$('manual').hidden;$('manual').hidden=!h;$('edit').setAttribute('aria-expanded',String(h));if(h)$('lat').focus();};
+$('coordForm').onsubmit=e=>{e.preventDefault();const lat=$('lat').valueAsNumber,lon=$('lon').valueAsNumber;if(!valid(lat,-90,90)||!valid(lon,-180,180)){status('座標の範囲を確認してください。',true);return;}gpsSequence++;$('gps').disabled=false;cfg.lat=lat;cfg.lon=lon;cfg.source='手動指定地点';renderLocation();save();$('manual').hidden=true;$('edit').setAttribute('aria-expanded','false');status('指定地点で計算しました。');render();};
+$('gps').onclick=()=>{if(!navigator.geolocation){status('現在地取得が利用できません。座標を手動指定してください。',true);return;}const seq=++gpsSequence;$('gps').disabled=true;status('現在地を取得しています…');navigator.geolocation.getCurrentPosition(p=>{if(seq!==gpsSequence)return;$('gps').disabled=false;cfg.lat=p.coords.latitude;cfg.lon=p.coords.longitude;cfg.source='現在地（取得精度 約'+Math.round(p.coords.accuracy)+'m）';renderLocation();save();status('現在地を取得しました。座標は外部へ送信されません。');render();},e=>{if(seq!==gpsSequence)return;$('gps').disabled=false;status(({1:'位置情報が許可されていません。',2:'現在地を取得できませんでした。',3:'現在地取得がタイムアウトしました。'}[e.code]||'現在地取得に失敗しました。')+' 座標指定も利用できます。',true);},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});};
+renderLocation();$('date').value=dateAt(Date.now());status('「現在地を取得」または座標指定で観測地点を変更できます。');render();timer=setInterval(live,30000);
+</script>
+</body>
+</html>
